@@ -2,6 +2,10 @@
 
 Give your photo the colors of a photo you love.
 
+![Color Tune: a blue lake on the left takes the warm colors of a sunset style on the right](docs/screenshot.png)
+
+<sub>The pictures in this screenshot are drawn demo landscapes.</sub>
+
 Color Tune is a desktop app, written in Rust, that matches the colors of your photo to **one** reference photo: a film
 still, or the work of a photographer you admire. It is made for beginner photographers, so there are no curves or color
 wheels to learn. Pick a photo, click a style, save.
