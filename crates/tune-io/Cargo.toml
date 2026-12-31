@@ -1,0 +1,19 @@
+[package]
+name = "tune-io"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tune-core = { path = "../tune-core" }
+lcms2 = "6"
+rawler = "0.8"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff"] }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-vision = "0.3"
+objc2-core-video = "0.3"

@@ -1,0 +1,20 @@
+[package]
+name = "tune-app"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "color-tune"
+path = "src/main.rs"
+
+[dependencies]
+tune-core = { path = "../tune-core" }
+tune-io = { path = "../tune-io" }
+eframe = { version = "0.38", features = ["persistence"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff"] }
+rfd = "0.18"
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+egui_kittest = { version = "0.38", features = ["eframe", "wgpu"] }
+egui_system_font_provider = "0.38"

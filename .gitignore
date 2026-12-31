@@ -1,0 +1,12 @@
+# Build results
+target/
+Color Tune.app/
+
+# Private or copyrighted pictures: never upload
+Color Sample/
+RAW Sample/
+graded/
+raw-check/
+docs/feasibility-mkl.jpg
+
+.DS_Store

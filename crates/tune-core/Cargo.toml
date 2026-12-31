@@ -1,0 +1,7 @@
+[package]
+name = "tune-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+rayon = "1"

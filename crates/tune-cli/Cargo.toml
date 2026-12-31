@@ -1,0 +1,15 @@
+[package]
+name = "tune-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "tune"
+path = "src/main.rs"
+
+[dependencies]
+tune-core = { path = "../tune-core" }
+tune-io = { path = "../tune-io" }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff"] }
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
