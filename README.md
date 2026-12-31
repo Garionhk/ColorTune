@@ -21,12 +21,23 @@ Everything runs on your own computer, and your original photo is never changed.
 - **Saves** JPG, PNG, TIFF or DNG, in sRGB or Adobe RGB, with 8 or 16 bits (JPG is always 8, DNG always 16).
 - **Exports a `.cube` LUT** for DaVinci Resolve, Premiere or Final Cut.
 
+## Download
+
+Get the newest version from the [Releases page](https://github.com/Garionhk/ColorTune/releases).
+The programs are not signed with a paid developer certificate, so your computer warns you the first time:
+
+- **macOS 14 or newer** (Intel and Apple chips): unzip, try to open Color Tune once, then go to System Settings,
+  Privacy & Security, and click **Open Anyway**.
+- **Windows** (64-bit): unzip and open `Color Tune.exe`. If a blue window appears, click **More info**, then
+  **Run anyway**.
+- **Linux** (64-bit Intel/AMD): unpack and run `./color-tune` in the new folder.
+
 ## Supported systems
 
 | System | Status |
 |---|---|
 | macOS | Developed and tested here |
-| Windows, Linux | Not built or tested yet. Faces and people are not found automatically |
+| Windows, Linux | Built and tested automatically on GitHub, not yet tried by hand. Faces and people are not found automatically: paint skin with **Edit skin mask** |
 
 RAW files are read with [rawler](https://crates.io/crates/rawler), which supports many cameras. Only Canon R5 Mark II
 files have been tested so far.
@@ -97,4 +108,4 @@ Run the tests with `cargo test --workspace`. Design notes are in [PLAN.md](PLAN.
 
 ## License
 
-Apache License 2.0, see [LICENSE-2.0.txt](LICENSE-2.0.txt). RAW decoding uses `rawler`, which is licensed under LGPL-2.1.
+Apache License 2.0, see [LICENSE](LICENSE). RAW decoding uses `rawler`, which is licensed under LGPL-2.1.

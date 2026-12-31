@@ -1,0 +1,106 @@
+# Tests and builds Color Tune for macOS, Windows and Linux.
+# A tag such as v1.0.0 also publishes the result as a release.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-15
+          - name: Windows
+            os: windows-2022
+          # An older Ubuntu, so that the program also starts on older systems.
+          - name: Linux
+            os: ubuntu-22.04
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libxkbcommon-x11-0 libwayland-dev libgl1-mesa-dev mesa-vulkan-drivers
+
+      - name: Test
+        shell: bash
+        run: cargo test --workspace --locked
+
+      - name: Build for Intel and Apple chips
+        if: runner.os == 'macOS'
+        run: |
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+          UNIVERSAL=1 ./build-mac.sh
+          mkdir dist
+          ditto -c -k --keepParent "Color Tune.app" dist/ColorTune-macOS.zip
+
+      - name: Build for Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        env:
+          # No extra Microsoft runtime to install.
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: |
+          cargo build --release --locked -p tune-app
+          mkdir -p dist "Color Tune"
+          cp target/release/color-tune.exe "Color Tune/Color Tune.exe"
+          cp LICENSE README.md "Color Tune/"
+          7z a dist/ColorTune-Windows-x64.zip "Color Tune"
+
+      - name: Build for Linux
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --release --locked -p tune-app
+          mkdir -p dist color-tune
+          cp target/release/color-tune packaging/icon.png LICENSE README.md color-tune/
+          tar -czf dist/ColorTune-Linux-x64.tar.gz color-tune
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag \
+            --title "Color Tune $GITHUB_REF_NAME" --notes-file docs/release-notes.md
